@@ -1,10 +1,10 @@
 h2. I already use the old Connect for iPhone SDK in my library. How do I upgrade?
 
-Read the [[facebook-connect-for-iphone-upgrade-guide iOS SDK Upgrade Guide]]
+Read the "Connect for iPhone Upgrade Guide":https://github.com/facebook/facebook-ios-sdk/wikis/facebook-connect-for-iphone-upgrade-guidefacebook-connect-for-iphone-upgrade-guide
 
 h2. How is this library different from the previous iPhone SDK?
 
-The new iOS SDK 2.0 is simpler and smaller than the previous SDK. It is designed to take advantage of the latest features, such as the *Graph API*:http://developers.facebook.com/docs/api and *OAuth 2.0*:http://developers.facebook.com/docs/guides/mobile/ .
+The new iOS SDK 2.0 is simpler and smaller than the previous SDK. It is designed to take advantage of the latest features, such as the "Graph API":http://developers.facebook.com/docs/api and "OAuth 2.0":http://developers.facebook.com/docs/guides/mobile/ .
 
 h2. The new API does not return us a facebook user id in the authorization flow.
 
