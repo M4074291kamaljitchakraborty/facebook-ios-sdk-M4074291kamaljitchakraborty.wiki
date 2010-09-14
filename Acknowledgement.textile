@@ -1,0 +1,8 @@
+Thanks to our open source community and our developers! Thanks for your feature suggestions and code fixes . Special Thanks to:
+
+* jparise
+* lucasdupin
+* skechy
+* wzph
+
+(Please forgive me if I forget to put your name here.)
