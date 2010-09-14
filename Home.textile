@@ -16,3 +16,9 @@ A: If your app has not been migrated to new data permission (GDP), the dialog di
 Q: On previous versions of FB Connect, you have an implementation of FBSession which store the session key and the app could "resume" a facebook session without showing the login dialog. But it is not there in the new version.
 
 We intentionally leave the implementation of storing the Facebook session to our developers so that our developers would have the flexibility about how to store and use the session. In the previous version, the FBSession is implemented as a singleton and was bundled with FBLoginButton, FBLoginDialog etc.  We decide to simplified it only keep the core of FBConnect  (Notice that in the previous version we are saving the session key, now we only need an access_token  in your session implementation.) Developers can save the access_token in the app’s permanent store and use this token when the app boot up next time. The access_token will stay valid until it expires or the user intentionally logged out.
+
+Q: Is there any way to tell if the dialog was closed succeed or the user cancel the dialog by hitting the 'x' at the top-right?
+
+To tell whether the dialog was closed success or canced, we need to tell from the returned url. In your app, you may want to implement the following  FBDialogDelegate method.
+     - (void)dialogSucceedWithUrl:(NSURL *)url;
+The url is returned from the Dialog. For stream.publish if it is succeed, there will be a &post_id=... Append to the url. If the user hit 'x' to cancel the dialog this post_id parameter would not be there. We have several Facebook Dialog, each dialog would append different URL. We will document that for every Dialog.
