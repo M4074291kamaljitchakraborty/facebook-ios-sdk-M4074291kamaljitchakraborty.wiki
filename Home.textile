@@ -4,7 +4,6 @@
 # How do I get the current user ID?
 # How do I continue a Facebook session when my application restarts after the initial auth?
 # Planning Ahead
-## Translations
 
 h2. Upgrading
 
