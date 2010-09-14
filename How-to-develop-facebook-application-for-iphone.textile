@@ -1,0 +1,3 @@
+Someday ago Facebook updated their old SDK for iphone and release a new SDK named IOS Library. This open source iOS library allows you to integrate Facebook into your iOS application include iPhone, iPad and iPod touch. Now its really very easy to implement facebook features in your iOS applications.
+
+<a href="http://bit.ly/aQETh5">Checkout the tutorial</a>
