@@ -1,25 +1,13 @@
-Welcome to the facebook-ios-sdk wiki!
+h1. FAQ
 
+h2. How is this library different from the previous iPhone SDK?
 
-Some Existing issues:
+The new iOS SDK 2.0 is simpler and smaller than the previous SDK. It is designed to take advantage of the latest features, such as the *Graph API*:http://developers.facebook.com/docs/api and *OAuth 2.0*:http://developers.facebook.com/docs/guides/mobile/ .
 
-Q: The new API does not return us a facebook user id in the authorization flow.
+h2. The new API does not return us a facebook user id in the authorization flow.
 
-A: A: We recognize the problem that the new API does not return a facebook user id.  This is primarily for security reasons: if your app passes the uid to your server, how can your server trust the uid is the one claimed to be? It would be trivial to fake a request with a different uid from a hacked client. We are working on a solution to pass not only a uid but also a signature. For right now, the intermediate solution is to call the API https://graph.facebook.com/me and obtain the uid. If you need the uid on the server, then the client can pass the access token down and the server can make the API call.
+This is primarily for security reasons: if your app passes the uid to your server, how can your server trust the uid is the one claimed to be? It would be trivial to fake a request with a different uid from a hacked client. We are working on a solution to pass not only a uid but also a signature. For right now, the intermediate solution is to call the API https://graph.facebook.com/me and obtain the uid. If you need the uid on the server, then the client can pass the access token down and the server can make the API call.
 
-Q: The permission request dialog does not display right.
+h2. How do I continue a Facebook session when my application restarts after the initial auth?
 
-A: If your app has not been migrated to new data permission (GDP), the dialog display would have some problem. Please migrate to new data permissions in your application settings. The steps are:
-1. Go to the developer app and Edit your application setting: ( the url is like http://www.facebook.com/developers/editapp.php?app_id=YOUR_APP_ID )
-2. Choose Migrations on the left pane , then you will notice there is a migrations “New Data Permissions” choose Enable and save changes. Then the app will be able to use the new Dialogs. 
-
-Q: On previous versions of FB Connect, you have an implementation of FBSession which store the session key and the app could "resume" a facebook session without showing the login dialog. But it is not there in the new version.
-
-We intentionally leave the implementation of storing the Facebook session to our developers so that our developers would have the flexibility about how to store and use the session. In the previous version, the FBSession is implemented as a singleton and was bundled with FBLoginButton, FBLoginDialog etc.  We decide to simplified it only keep the core of FBConnect  (Notice that in the previous version we are saving the session key, now we only need an access_token  in your session implementation.) Developers can save the access_token in the app’s permanent store and use this token when the app boot up next time. The access_token will stay valid until it expires or the user intentionally logged out.
-
-Q: Is there any way to tell if the dialog was closed succeed or the user cancel the dialog by hitting the 'x' at the top-right?
-For Login Dialog, we have a delegate defined in the protocol FBSessionDelegate as - (void)fbDidNotLogin;  You can implement this function to handle the dialog cancel
-
-To tell whether a general dialog (except LoginDialog) was closed success or canced, we need to tell from the returned url. In your app, you may want to implement the following  FBDialogDelegate method.
-     - (void)dialogSucceedWithUrl:(NSURL *)url;
-The url is returned from the Dialog. For stream.publish if it is succeed, there will be a &post_id=... Append to the url. If the user hit 'x' to cancel the dialog this post_id parameter would not be there. We have several Facebook Dialog, each dialog would append different URL. We will document that for every Dialog.
+We have left the storing of the access token up to the developer to give maximal flexibility and simplicity. You should store the access token in the app's permanent store. Check out the Run Around sample application for an example of how to do this.
