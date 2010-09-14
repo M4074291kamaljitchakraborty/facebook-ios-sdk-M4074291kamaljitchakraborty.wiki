@@ -31,6 +31,8 @@ In the old library, login produced a *session* and *session secret*. API calls w
 
 In the new OAuth-based flow, there are no signatures. Instead, a single *access token* is used to make all calls. Because the access token is just a bearer token, it is only sent over HTTPS. You should take care in your application not to send the access token to your server without using a secure channel.
 
+h2. Usage
+
 h3. How do I get the current user ID?
 
 The library doesn't return the current user ID directly in the auth flow. This is primarily for security reasons: if your app passes the uid to your server, how can your server trust the uid is the one claimed to be? It would be trivial to fake a request with a different uid from a hacked client. We are working on a solution to pass not only a uid but also a signature. For right now, the intermediate solution is to call the API https://graph.facebook.com/me and obtain the uid. If you need the uid on the server, then the client can pass the access token down and the server can make the API call.
