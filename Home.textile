@@ -1,4 +1,3 @@
-
 # Upgrading.
 ## Why is this better than the old iPhone SDK?
 ## How do I use it?
@@ -6,6 +5,8 @@
 ## Has the Cookie format changed?
 ## Where did the named API methods go? Why is there just FB.api()?
 ## Where do I file a bug?
+# Planning Ahead
+## Translations
 
 h2. Upgrading
 
@@ -39,3 +40,9 @@ The library doesn't return the current user ID directly in the auth flow. This i
 h3. How do I continue a Facebook session when my application restarts after the initial auth?
 
 We have left the storing of the access token up to the developer to give maximal flexibility and simplicity. You should store the access token in the app's permanent store. Check out the Run Around sample application for an example of how to do this.
+
+h2. Planning Ahead
+
+h3. Translations
+
+We are working to add iPhone translations to the SDK.
