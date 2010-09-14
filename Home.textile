@@ -1,1 +1,14 @@
 Welcome to the facebook-ios-sdk wiki!
+
+
+Some Existing issues:
+
+Q: The new API does not return us a facebook user id in the authorization flow.
+
+A: We recognize the problem that the new API does not return a facebook user id anymore.  This is majorly for security reason: if your app are passing the uid to your server, how can your server trust the uid is the one claimed to be, since the uid can easily be changed on the client side. So the final solution should be not only pass a uid but also a signature. We are still working on the solution.  For right now, the intermediate solution is to call the api https://graph.facebook.com/me  and obtain the uid, which involve an extra round trip and some code to obtain the uid.
+
+Q: The permission request dialog does not display right.
+
+A: If your app has not been migrated to new data permission (GDP), the dialog display would have some problem. Please migrate to new data permissions in your application settings. The steps are:
+1. Go to the developer app and Edit your application setting: ( the url is like http://www.facebook.com/developers/editapp.php?app_id=YOUR_APP_ID )
+2. Choose Migrations on the left pane , then you will notice there is a migrations “New Data Permissions” choose Enable and save changes. Then the app will be able to use the new Dialogs. 
