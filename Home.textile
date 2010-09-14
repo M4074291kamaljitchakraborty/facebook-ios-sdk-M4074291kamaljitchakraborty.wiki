@@ -12,3 +12,7 @@ Q: The permission request dialog does not display right.
 A: If your app has not been migrated to new data permission (GDP), the dialog display would have some problem. Please migrate to new data permissions in your application settings. The steps are:
 1. Go to the developer app and Edit your application setting: ( the url is like http://www.facebook.com/developers/editapp.php?app_id=YOUR_APP_ID )
 2. Choose Migrations on the left pane , then you will notice there is a migrations “New Data Permissions” choose Enable and save changes. Then the app will be able to use the new Dialogs. 
+
+Q: On previous versions of FB Connect, you have an implementation of FBSession which store the session key and the app could "resume" a facebook session without showing the login dialog. But it is not there in the new version.
+
+We intentionally leave the implementation of storing the Facebook session to our developers so that our developers would have the flexibility about how to store and use the session. Notice before we are saving the session key, now we only need an access_token (maybe an uid also) in your session implementation. Developers can save the access_token in the app’s permanent store and use this token when the app boot up next time. The access_token will stay valid until it expires or the user intentionally logged out.
