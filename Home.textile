@@ -1,4 +1,6 @@
-h1. FAQ
+h2. I already use the old Connect for iPhone SDK in my library. How do I upgrade?
+
+Read the [[facebook-connect-for-iphone-upgrade-guide iOS SDK Upgrade Guide]]
 
 h2. How is this library different from the previous iPhone SDK?
 
