@@ -1,15 +1,41 @@
-h2. How is this library different from the previous iPhone SDK?
+
+# Upgrading.
+## Why is this better than the old iPhone SDK?
+## How do I use it?
+# Something's not working.
+## Has the Cookie format changed?
+## Where did the named API methods go? Why is there just FB.api()?
+## Where do I file a bug?
+
+h2. Upgrading
+
+h3. Why is this better than the old iPhone SDK?
 
 The new iOS SDK 2.0 is simpler and smaller than the previous SDK. It is designed to take advantage of the latest features of Facebook Platform, such as the "Graph API":http://developers.facebook.com/docs/api and "OAuth 2.0":http://developers.facebook.com/docs/guides/mobile/ .
 
-h2. I already use the old Connect for iPhone SDK in my library. How do I upgrade?
+Our new iPhone SDK has a single interface to the developer that is defined in the class named Facebook. In the old version, developers need to create different kind of objects (FBPermissionDialog, FBStreamDialog, FBLoginDialog, FBRequest etc) to perform different tasks. In the new version, developer does not need to directly call the method defined in FBRequest, FBDialog or FBLoginDialog, instead, they only those methods defined in the Facebook class. 
 
-Read the "Connect for iPhone Upgrade Guide":https://github.com/facebook/facebook-ios-sdk/wikis/facebook-connect-for-iphone-upgrade-guide.
 
-h2. How do I get the current user ID?
+h4. Login and authorization
+
+In the previous library, the developer needed to instantiate an FBSession singleton, FBLoginButton, and FBPermissionsDialog to login or request extended permissions.
+
+In the new facebook sdk, login and permissions are bundled into a single *authorize* method. Check out the "DemoAppViewController":https://github.com/facebook/facebook-ios-sdk/blob/master/sample/DemoApp/Classes/DemoAppViewController.m#L79 for an example.
+
+Use the *logout* method to clear state.
+
+h4. Making API calls
+
+This library supports both the new "Graph API":http://developers.facebook.com/docs/api/ as well as the "old REST API":http://developers.facebook.com/docs/reference/rest/. 
+
+In the old library, login produced a *session* and *session secret*. API calls were signed by an MD5 hash of the session secret and the request.
+
+In the new OAuth-based flow, there are no signatures. Instead, a single *access token* is used to make all calls. Because the access token is just a bearer token, it is only sent over HTTPS. You should take care in your application not to send the access token to your server without using a secure channel.
+
+h4. Getting the current user ID
 
 The library doesn't return the current user ID directly in the auth flow. This is primarily for security reasons: if your app passes the uid to your server, how can your server trust the uid is the one claimed to be? It would be trivial to fake a request with a different uid from a hacked client. We are working on a solution to pass not only a uid but also a signature. For right now, the intermediate solution is to call the API https://graph.facebook.com/me and obtain the uid. If you need the uid on the server, then the client can pass the access token down and the server can make the API call.
 
-h2. How do I continue a Facebook session when my application restarts after the initial auth?
+h3. How do I continue a Facebook session when my application restarts after the initial auth?
 
 We have left the storing of the access token up to the developer to give maximal flexibility and simplicity. You should store the access token in the app's permanent store. Check out the Run Around sample application for an example of how to do this.
