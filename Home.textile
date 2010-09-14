@@ -6,9 +6,9 @@ h2. How is this library different from the previous iPhone SDK?
 
 The new iOS SDK 2.0 is simpler and smaller than the previous SDK. It is designed to take advantage of the latest features, such as the "Graph API":http://developers.facebook.com/docs/api and "OAuth 2.0":http://developers.facebook.com/docs/guides/mobile/ .
 
-h2. The new API does not return us a facebook user id in the authorization flow.
+h2. How do I get the current user ID?
 
-This is primarily for security reasons: if your app passes the uid to your server, how can your server trust the uid is the one claimed to be? It would be trivial to fake a request with a different uid from a hacked client. We are working on a solution to pass not only a uid but also a signature. For right now, the intermediate solution is to call the API https://graph.facebook.com/me and obtain the uid. If you need the uid on the server, then the client can pass the access token down and the server can make the API call.
+The library doesn't return the current user ID directly in the auth flow. This is primarily for security reasons: if your app passes the uid to your server, how can your server trust the uid is the one claimed to be? It would be trivial to fake a request with a different uid from a hacked client. We are working on a solution to pass not only a uid but also a signature. For right now, the intermediate solution is to call the API https://graph.facebook.com/me and obtain the uid. If you need the uid on the server, then the client can pass the access token down and the server can make the API call.
 
 h2. How do I continue a Facebook session when my application restarts after the initial auth?
 
