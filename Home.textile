@@ -1,8 +1,9 @@
 # Upgrading.
 ## Why is this better than the old iPhone SDK?
 ## What has changed?
-# How do I get the current user ID?
-# How do I continue a Facebook session when my application restarts after the initial auth?
+# Usage
+## How do I get the current user ID?
+## How do I continue a Facebook session when my application restarts after the initial auth?
 # Planning Ahead
 
 h2. Upgrading
