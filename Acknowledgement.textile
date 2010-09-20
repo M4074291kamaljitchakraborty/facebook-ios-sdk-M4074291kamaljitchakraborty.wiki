@@ -2,6 +2,7 @@ Thanks to our open source community and our developers! Thanks for your feature 
 
 * jparise
 * lucasdupin
+* mrevilme
 * skechy
 * wzph
 
