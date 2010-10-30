@@ -1,5 +1,3 @@
-What follows is a relatively shocking list of statements when one considers the "beta" aspect of this code. This is unpractical in real life and will harm many businesses.
-
 # Upgrading.
 ## Why is this better than the old iPhone SDK?
 ## What has changed?
