@@ -42,6 +42,30 @@ h3. How do I continue a Facebook session when my application restarts after the 
 
 We have left the storing of the access token up to the developer to give maximal flexibility and simplicity. You should store the access token in the app's permanent store. Check out the Run Around sample application for an example of how to do this.
 
+h3. How to properly initialize a Facebook object using the stored access token (in the case offline_access is granted by the user)
+
+Store access token and expiration date after the initial successful login. For instance:
+```objc
+- (void) fbDidLogin
+{
+    [[NSUserDefaults standardUserDefaults] setObject:self.facebook.accessToken forKey:@"AccessToken"];
+    [[NSUserDefaults standardUserDefaults] setObject:self.facebook.expirationDate forKey:@"ExpirationDate"];
+}
+```
+You can then restore your Facebook object without having to display the authentication dialog again like this:
+
+```objc
+- (void) viewDidLoad
+{
+    facebook = [[Facebook alloc] init];
+    facebook.accessToken    = [[NSUserDefaults standardUserDefaults] stringForKey:@"AccessToken"];
+    facebook.expirationDate = (NSDate *) [[NSUserDefaults standardUserDefaults] objectForKey:@"ExpirationDate"];
+    if ([facebook isSessionValid] == NO) {
+        [facebook authorize:kAppId permissions:self.permissions delegate:self];
+    }
+}
+```
+
 h2. Planning Ahead
 
 h3. Translations
