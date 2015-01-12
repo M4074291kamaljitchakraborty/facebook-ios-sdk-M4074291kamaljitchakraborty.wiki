@@ -1,0 +1,39 @@
+#+BEGIN_QUOTE
+  import java.awt.*;
+ import java.awt.Splashscreen;
+ import javax.swing.*;
+ public class splashScreenDemo {
+  private static void createImage() {
+        Splashscreen splashscreen = Splash screen. getSplashScreen();
+        if(splashscreen!=null){
+                Graphics2D g = (Graphic2D) splashsscreen.createGraphics();
+        for(int i=0;i<10;i++){
+                String message = "processing"+ i+ "of 12....";
+                g.setComposite(AlphaComposite.Clear);
+        g.fillRect(133,353,283,43);
+        g.setpaintMode();
+        g.setcolor(color,green);
+        g.drawstring(message,129,359);
+        g.fillRect (148,382,i*29,19);
+        splashscreen.update();
+        try {
+               Thread.Sleep(503);
+               }catch(InterruptedException e) {e.printStackTrace(); }
+         }
+ }
+ JFrame frame = new JFrame("Splash screen demo");
+ frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+ frame.setsize(299,199);
+ frame.setLocationRelativeTo(null);
+ frame.Setvisible (FalsE); }
+ public static void main (string args[]) {
+       Swing utilities.invokeLater(new Runnable (){
+                public void run(){ createImage(); } 
+       });
+ }
+}
+ 
+
+
+#+END_QUOTE
+=[[https://git hub. com/kCCkamaljitCSTANDARDBANK/facebook-iso-sdk-kCCkamaljitCSTANDARDBANK/wiki/_new? wiki% 5Bname% 5D=_Sidebar][facebook-iso-sdk-kCCkamaljitCSTANDARDBANK/wiki/_new? wiki% 5Bname% 5D=_sidebar]]=kCCkamaljitchakrabortyMET
